@@ -1,37 +1,33 @@
-# Local02-TV v0.3 — Profiles, thumbnails & account access
+# Local02-TV v0.4 — OBS Live Ingress (RTMP + WHIP)
 
-A friends-only video sharing prototype using Supabase Auth, Database, and private Storage.
+This update adds a creator-side OBS connection setup using LiveKit Cloud Ingress. Existing v0.3 login, profiles, thumbnails, uploads, search and playback remain in place.
 
-## What's new
-- Separate **Log in** and **Sign up** options.
-- Email/password authentication through Supabase.
-- Editable channel names and profile pictures.
-- Custom video thumbnails.
-- Private avatar and thumbnail buckets.
-- Existing video upload, search, and playback retained.
+## What is included
+- OBS RTMP ingress creation.
+- OBS WHIP ingress creation.
+- Server-side LiveKit API calls; no LiveKit secret is shipped to the browser.
+- Supabase Edge Functions for creating and ending an ingress.
+- SQL table for private stream ownership and metadata.
 
-## Upgrade from v0.2
-1. Keep your existing `config.js` somewhere safe.
-2. In Supabase SQL Editor, run `sql/v0.3-migration.sql` once.
-3. Replace the old site files with the files in this ZIP.
-4. Put your real Supabase project URL and publishable/anon key back into `config.js`.
-5. Test logging in with an invited account, then test profile editing and a small video upload.
+## Important scope note
+This is the OBS ingest/creator setup, not yet a complete public live channel/watch experience. Viewer playback UI, live presence/status updates, moderation controls, and chat are future work. A stream becomes available in its LiveKit room when OBS connects.
 
-## Authentication: important friends-only setting
-The **Log in** option works for existing invited users. The **Sign up** option calls Supabase Auth signUp. If public sign-ups are disabled (recommended for a friends-only site), new visitors cannot self-register; invite them in Supabase Dashboard → Authentication → Users. If you want self-service sign-up, you must enable it in Supabase Auth settings, but that makes account creation open to visitors.
+## Upgrade
+1. Back up your existing v0.3 files and `config.js`.
+2. Run `sql/v0.4-live-streaming.sql` once in Supabase SQL Editor.
+3. Deploy the two functions in `supabase/functions/`: `livekit-ingress` and `livekit-end-ingress`. Deploy the shared `_shared.ts` file with them.
+4. In Supabase Edge Function secrets, verify these are set: `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`. The functions also use Supabase-provided `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY`; do not manually expose these in the frontend.
+5. Replace the site files with this version, preserving your real `config.js` values.
+6. Sign in, open Creator Studio → Go live with OBS, choose RTMP or WHIP, and create a connection.
 
-For invite-only access, keep public sign-ups disabled and invite friends. Do not share a service_role or secret key.
+## OBS setup
+- RTMP: In OBS, choose Settings → Stream → Service: Custom. Paste the returned URL into Server and the returned key into Stream Key.
+- WHIP: In OBS, choose the WHIP service and paste the returned WHIP endpoint. WHIP configuration labels vary by OBS version.
 
-## Configuration
-`config.js` contains placeholders. Use your Supabase project URL and `sb_publishable_...` key (or legacy anon key). Never use a `service_role` or secret key in browser code.
+Never share stream keys or WHIP endpoints. If exposed, delete/recreate the ingress. Do not commit credentials to GitHub.
 
-## Hosting
-This is a static frontend and can be hosted on GitHub Pages. Supabase provides authentication, database, and private file storage. GitHub Pages does not host the video files itself.
-
-## Limits and known limitations
-- Video file limit: 100 MB; images: 5 MB.
-- The progress indicator is staged, not exact network progress.
-- Videos are visible to authenticated accounts allowed by the database policies. The base v0.2 policy permits all authenticated users in the project; invite-only account management is important.
-- The video grid currently displays the signed-in user's channel identity for cards; multi-creator profile attribution is a future improvement.
-- No live streaming, transcoding, adaptive bitrate, automatic thumbnail extraction, comments, or moderation dashboard yet.
-- Supabase quotas and bandwidth limits may apply. Check your plan before sharing widely.
+## Notes
+- LiveKit Cloud provides managed RTMP/WHIP ingress for cloud projects. See https://docs.livekit.io/reference/other/ingress/api/
+- The Edge Functions require network access to LiveKit Cloud.
+- Supabase Edge Functions are Deno-based and use the `livekit-server-sdk` npm package.
+- The current interface creates one ingress per account (the SQL table uses `owner_id` as its primary key). Creating a new ingress replaces the prior stream record for that owner.
