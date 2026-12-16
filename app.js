@@ -583,7 +583,7 @@
     if (!file || !title) return;
 
     if (file.size > MAX_VIDEO) {
-      msg("uploadMessage", "Video is over the 100 MB limit.");
+      msg("uploadMessage", "Hey dumbass make your video shorter.");
       return;
     }
 
@@ -779,7 +779,7 @@
           "liveMessage",
           error?.message ||
           data?.error ||
-          "Could not create the OBS connection. Check Edge Function deployment and secrets."
+          "borken :sob:"
         );
 
         return;
