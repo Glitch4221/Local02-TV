@@ -15,7 +15,7 @@
       )
     : null;
 
-  const MAX_VIDEO = 300 * 1024 * 1024;
+  const MAX_VIDEO = 200 * 1024 * 1024;
   const MAX_IMAGE = 5 * 1024 * 1024;
 
   let videos = [];
