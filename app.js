@@ -15,7 +15,7 @@
       )
     : null;
 
-  const MAX_VIDEO = 500 * 1024 * 1024;
+  const MAX_VIDEO = 300 * 1024 * 1024;
   const MAX_IMAGE = 5 * 1024 * 1024;
 
   let videos = [];
@@ -252,7 +252,7 @@
     ) {
       msg(
         "authMessage",
-        "Account request received. Check your email to confirm, then log in. If sign-ups are disabled, ask the owner for an invite."
+        "Check your email.."
       );
     } else {
       msg("authMessage", "Success!");
