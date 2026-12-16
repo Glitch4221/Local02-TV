@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local02-TV</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">▶</span> Local02-TV</a>
+    <div class="search-wrap"><input id="searchInput" type="search" placeholder="Search videos..." aria-label="Search videos"><button id="searchButton">Search</button></div>
+    <div class="account-area"><span id="accountLabel">Not signed in</span><button id="signOutButton" class="small-button hidden">Sign out</button></div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="side-link active" href="#">⌂ <span>Home</span></a>
+      <a class="side-link" href="#uploads">▣ <span>My uploads</span></a>
+      <div class="side-rule"></div>
+      <p class="side-heading">YOUR CHANNEL</p>
+      <div class="channel-mini"><div class="avatar">G</div><div><b>GooberThe_Guy02</b><small>Creator channel</small></div></div>
+      <div class="side-note">Friends-only preview</div>
+    </aside>
+
+    <main class="main">
+      <section id="authPanel" class="panel auth-panel">
+        <div>
+          <p class="eyebrow">WELCOME BACK</p>
+          <h1>Sign in to Local02-TV</h1>
+          <p class="muted">This is a friends-only video space. Accounts are invited by the owner.</p>
+        </div>
+        <form id="loginForm" class="login-form">
+          <label>Email<input id="emailInput" type="email" autocomplete="username" required placeholder="you@example.com"></label>
+          <label>Password<input id="passwordInput" type="password" autocomplete="current-password" required placeholder="Your password"></label>
+          <button class="primary" type="submit">Sign in</button>
+          <p id="authMessage" class="message" role="status"></p>
+        </form>
+      </section>
+
+      <section id="appPanel" class="hidden">
+        <section class="channel-banner">
+          <div class="channel-avatar" id="channelAvatar">G</div>
+          <div class="channel-info"><p class="eyebrow">FEATURED CHANNEL</p><h1 id="channelName">GooberThe_Guy02</h1><p>Welcome to my corner of Local02-TV.</p></div>
+          <div class="channel-actions">
+            <button id="editProfileButton" class="secondary">Edit profile</button>
+            <button id="showUploadButton" class="primary">＋ Upload video</button>
+          </div>
+        </section>
+
+        <section id="profilePanel" class="panel hidden">
+          <div class="section-heading"><div><p class="eyebrow">CHANNEL SETTINGS</p><h2>Edit your profile</h2></div><button id="closeProfileButton" class="icon-button" aria-label="Close profile editor">×</button></div>
+          <form id="profileForm" class="upload-form">
+            <label>Channel name<input id="channelNameInput" maxlength="40" required placeholder="GooberThe_Guy02"></label>
+            <label>Profile picture<input id="avatarFileInput" type="file" accept="image/png,image/jpeg,image/webp"></label>
+            <p class="muted tiny">Square images work best. Maximum 5 MB.</p>
+            <div class="upload-actions"><button class="primary" type="submit" id="profileSaveButton">Save profile</button><span id="profileMessage" class="message" role="status"></span></div>
+          </form>
+        </section>
+
+        <section id="uploadPanel" class="panel hidden">
+          <div class="section-heading"><div><p class="eyebrow">CREATOR STUDIO</p><h2>Upload a video</h2></div><button id="closeUploadButton" class="icon-button" aria-label="Close upload">×</button></div>
+          <form id="uploadForm" class="upload-form">
+            <label>Video title<input id="titleInput" maxlength="100" required placeholder="Give your video a title"></label>
+            <label>Description<textarea id="descriptionInput" maxlength="2000" rows="3" placeholder="What's this video about?"></textarea></label>
+            <label>Video file<input id="videoFileInput" type="file" accept="video/mp4,video/webm,video/quicktime" required></label>
+            <label>Custom thumbnail (optional)<input id="thumbnailFileInput" type="file" accept="image/png,image/jpeg,image/webp"></label>
+            <p class="muted tiny">Video limit: 100 MB. Thumbnail limit: 5 MB. If you skip the thumbnail, Local02-TV uses an automatic video preview.</p>
+            <div class="upload-actions"><button class="primary" type="submit" id="uploadSubmit">Upload video</button><span id="uploadMessage" class="message" role="status"></span></div>
+            <div class="progress-track"><div id="progressBar"></div></div>
+          </form>
+        </section>
+
+        <section class="videos-section" id="uploads">
+          <div class="section-heading"><div><p class="eyebrow">THE VIDEO SHELF</p><h2>Latest videos</h2></div><span class="friends-pill">● Friends only</span></div>
+          <div id="videoGrid" class="video-grid"><div class="empty-state">Loading videos…</div></div>
+        </section>
+      </section>
+      <footer>Local02-TV <span>·</span> A small video place for friends.</footer>
+    </main>
+  </div>
+</body>
+</html>
