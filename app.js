@@ -134,12 +134,19 @@
     }
     async function refreshComments(){
       const {data,error}=await client.from("video_comments")
-        .select("id,body,created_at,user_id,profiles(display_name)")
+        .select("id,body,created_at,user_id")
         .eq("video_id",id).order("created_at",{ascending:false}).limit(100);
       if(error){$("commentList").textContent="Could not load comments: "+error.message;return;}
       if(!data?.length){$("commentList").textContent="No comments yet. Start the conversation!";return;}
+
+      // Load display names separately; video_comments.user_id intentionally references auth.users.
+      const userIds=[...new Set(data.map(c=>c.user_id).filter(Boolean))];
+      const {data:profiles}=await client.from("profiles")
+        .select("id,display_name").in("id",userIds);
+      const names=new Map((profiles||[]).map(p=>[p.id,p.display_name]));
+
       $("commentList").innerHTML=data.map(c=>`<article class="comment">
-        <div><b>${esc(c.profiles?.display_name||"Local02 user")}</b><small>${new Date(c.created_at).toLocaleString()}</small></div>
+        <div><b>${esc(names.get(c.user_id)||"Local02 user")}</b><small>${new Date(c.created_at).toLocaleString()}</small></div>
         <p>${esc(c.body)}</p>
         ${c.user_id===user.id?`<button class="delete-comment" data-comment="${esc(c.id)}" type="button">Delete</button>`:""}
       </article>`).join("");

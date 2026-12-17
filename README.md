@@ -38,3 +38,13 @@ Never share stream keys or WHIP endpoints. If exposed, delete/recreate the ingre
 - Added video comments, likes/dislikes, and account-based unique view counts.
 - Added `sql/v0.5-engagement.sql`; run it once in Supabase SQL Editor.
 - Video upload limit in the app is set to 200 MB. The Supabase `local02-videos` bucket must also allow 209715200 bytes.
+
+
+## v0.5.1 repair
+If you already installed v0.5 and see "permission denied" for `video_comments`
+or `video_reactions`, run `sql/v0.5.1-permissions-fix.sql` in Supabase SQL
+Editor. The migration grants the authenticated role table privileges while
+keeping Row Level Security enabled.
+
+This release also fixes comment author names without relying on a missing
+foreign-key relationship between `video_comments` and `profiles`.
