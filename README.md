@@ -31,3 +31,10 @@ Never share stream keys or WHIP endpoints. If exposed, delete/recreate the ingre
 - The Edge Functions require network access to LiveKit Cloud.
 - Supabase Edge Functions are Deno-based and use the `livekit-server-sdk` npm package.
 - The current interface creates one ingress per account (the SQL table uses `owner_id` as its primary key). Creating a new ingress replaces the prior stream record for that owner.
+
+
+## v0.5 changes
+- Removed OBS/LiveKit live-streaming UI and Edge Functions.
+- Added video comments, likes/dislikes, and account-based unique view counts.
+- Added `sql/v0.5-engagement.sql`; run it once in Supabase SQL Editor.
+- Video upload limit in the app is set to 200 MB. The Supabase `local02-videos` bucket must also allow 209715200 bytes.

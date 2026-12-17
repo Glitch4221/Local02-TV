@@ -53,26 +53,9 @@
           <label>Description<textarea id="descriptionInput" maxlength="2000" rows="3" placeholder="What's this video about?"></textarea></label>
           <label>Video file<input id="videoFileInput" type="file" accept="video/mp4,video/webm,video/quicktime" required></label>
           <label>Custom thumbnail (PNG, JPG, WebP; max 5 MB)<input id="thumbnailFileInput" type="file" accept="image/png,image/jpeg,image/webp"></label>
-          <p class="muted tiny">Video uploads are limited to 200 MB. Use videos and images you have permission to share.</p>
+          <p class="muted tiny">Video uploads are limited to 100 MB. Use videos and images you have permission to share.</p>
           <div class="upload-actions"><button class="primary" type="submit" id="uploadSubmit">Upload video</button><span id="uploadMessage" class="message" role="status"></span></div><div class="progress-track"><div id="progressBar"></div></div>
         </form>
-      </section>
-      <section id="liveStudio" class="panel live-studio">
-        <div class="section-heading"><div><p class="eyebrow">CREATOR STUDIO</p><h2>Go live with OBS</h2></div><span class="friends-pill">RTMP + WHIP</span></div>
-        <p class="muted">Create a private broadcast connection, then paste its settings into OBS. Keep your stream key private. ( DOES NOT WORK, OWNER ON BREAK, DM HIM IF YOU WANT LIVESTREAMS )</p>
-        <form id="liveForm" class="upload-form">
-          <label>Stream title<input id="liveTitle" maxlength="100" required placeholder="What are you streaming?"></label>
-          <label>OBS connection type<select id="liveProtocol"><option value="rtmp">RTMP (OBS Custom)</option><option value="whip">WHIP (OBS WHIP)</option></select></label>
-          <button class="primary" id="createLiveButton" type="submit">Create OBS connection</button>
-          <p id="liveMessage" class="message" role="status"></p>
-        </form>
-        <div id="obsSettings" class="obs-settings hidden">
-          <h3>Enter these settings in OBS</h3>
-          <label>Server / WHIP endpoint<input id="obsServer" readonly></label>
-          <label id="obsKeyWrap">Stream key<input id="obsKey" readonly></label>
-          <div class="upload-actions"><button type="button" class="secondary" id="copyObsSettings">Copy settings</button><button type="button" class="secondary" id="endLiveButton">End broadcast setup</button></div>
-          <p class="muted tiny">The stream becomes viewable when OBS connects. Do not share the stream key or WHIP endpoint publicly.</p>
-        </div>
       </section>
       <section class="videos-section" id="uploads"><div class="section-heading"><div><p class="eyebrow">THE VIDEO SHELF</p><h2>Latest videos</h2></div><span class="friends-pill">● Friends only</span></div><div id="videoGrid" class="video-grid"><div class="empty-state">Loading videos…</div></div></section>
     </section>
