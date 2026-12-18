@@ -1,65 +1,269 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Local02-TV</title><link rel="stylesheet" href="styles.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="config.js"></script><script defer src="app.js?v=creator-fix-2"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOCAL02-TV // SYSTEM FAILURE</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: #050505;
+      color: #eeeeee;
+      font-family: "Courier New", monospace;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        transparent 0px,
+        transparent 3px,
+        #ffffff08 4px
+      );
+      z-index: 5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 700px;
+      padding: 38px 28px;
+      background: #101010;
+      border: 1px solid #3b3b3b;
+      border-top: 4px solid #c40000;
+      box-shadow: 0 0 45px #ff000018;
+    }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: #777;
+      font-size: 11px;
+      margin-bottom: 30px;
+      letter-spacing: 2px;
+    }
+
+    .logo {
+      font-size: clamp(25px, 6vw, 42px);
+      font-weight: bold;
+      letter-spacing: 4px;
+      color: white;
+      margin-bottom: 30px;
+    }
+
+    .logo span {
+      color: #d00000;
+    }
+
+    .warning {
+      display: inline-block;
+      color: #ff3030;
+      border: 1px solid #a00000;
+      background: #240000;
+      padding: 9px 13px;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+      animation: flicker 2s infinite;
+    }
+
+    h1 {
+      font-size: clamp(28px, 7vw, 46px);
+      color: #fff;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .description {
+      color: #999;
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .red {
+      color: #e00000;
+    }
+
+    .panel {
+      background: #080808;
+      border: 1px solid #303030;
+      border-left: 3px solid #a00000;
+      padding: 18px;
+      margin: 16px 0;
+    }
+
+    .panel h2 {
+      font-size: 13px;
+      color: #d00000;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .panel p {
+      color: #aaa;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .status-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: #888;
+      font-size: 12px;
+      margin: 10px 0;
+    }
+
+    .failed {
+      color: #ff2424;
+      font-weight: bold;
+    }
+
+    .progress {
+      width: 100%;
+      height: 5px;
+      background: #292929;
+      margin-top: 12px;
+    }
+
+    .progress div {
+      width: 100%;
+      height: 100%;
+      background: #a00000;
+      animation: pulse 1.5s infinite;
+    }
+
+    .footer {
+      color: #555;
+      font-size: 11px;
+      text-align: center;
+      line-height: 2;
+      margin-top: 32px;
+    }
+
+    @keyframes flicker {
+      0%, 92%, 96%, 100% { opacity: 1; }
+      94% { opacity: .35; }
+    }
+
+    @keyframes pulse {
+      50% { opacity: .35; }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 28px 18px;
+      }
+
+      .topline {
+        flex-direction: column;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<header class="topbar">
-  <a class="brand" href="#"><span class="brand-mark">▶</span> Local02-TV</a>
-  <div class="search-wrap"><input id="searchInput" type="search" placeholder="Search videos..." aria-label="Search videos"><button id="searchButton">Search</button></div>
-  <div class="account-area"><span id="accountLabel">Not signed in</span><button id="signOutButton" class="small-button hidden">Sign out</button></div>
-</header>
-<div class="layout">
-  <aside class="sidebar">
-    <a class="side-link active" href="#">⌂ <span>Home</span></a><a class="side-link" href="#uploads">▣ <span>Latest videos</span></a>
-    <div class="side-rule"></div><p class="side-heading">YOUR CHANNEL</p>
-    <div class="channel-mini"><img id="sideAvatar" class="avatar-img" alt=""><div><b id="sideChannelName">Your channel</b><small>Creator channel</small></div></div>
-    <div class="side-note">Hehehe.. snarpix is the first user.</div>
-  </aside>
-  <main class="main">
-    <section id="authPanel" class="panel auth-panel">
-      <div><p class="eyebrow">WELCOME TO LOCAL02-TV</p><h1 id="authHeading">Sign in to Local02-TV</h1><p class="muted">A small video place for friends. Sign in with an invited account, or create an account if the project owner has enabled sign-ups.</p></div>
-      <div>
-        <div class="auth-tabs"><button id="loginTab" class="tab active" type="button">Log in</button><button id="signupTab" class="tab" type="button">Sign up</button></div>
-        <form id="authForm" class="login-form">
-          <label>Channel name <input id="authName" type="text" maxlength="40" autocomplete="nickname" placeholder="Your channel name" class="hidden"></label>
-          <label>Email<input id="emailInput" type="email" autocomplete="username" required placeholder="you@example.com"></label>
-          <label>Password<input id="passwordInput" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"></label>
-          <button class="primary" type="submit" id="authSubmit">Log in</button><p id="authMessage" class="message" role="status"></p>
-        </form>
+  <main class="container">
+
+    <div class="topline">
+      <span>LOCAL02-TV // INTERNAL</span>
+      <span>CONNECTION: INTERRUPTED</span>
+    </div>
+
+    <div class="logo">
+      LOCAL02<span>-</span>TV
+    </div>
+
+    <div class="warning">
+      !! SYSTEM UNAVAILABLE !!
+    </div>
+
+    <h1>Something went wrong.</h1>
+
+    <p class="description">
+      Local02-TV has been taken offline temporarily.
+      The platform is currently undergoing major backend
+      maintenance and infrastructure changes.
+      <br><br>
+      <span class="red">
+        ACCESS TO THE PLATFORM IS CURRENTLY DISABLED.
+      </span>
+    </p>
+
+    <section class="panel">
+      <h2>/// SYSTEM REPORT</h2>
+
+      <div class="status-line">
+        <span>Platform status</span>
+        <span class="failed">OFFLINE</span>
+      </div>
+
+      <div class="status-line">
+        <span>Backend migration</span>
+        <span class="failed">IN PROGRESS</span>
+      </div>
+
+      <div class="status-line">
+        <span>User access</span>
+        <span class="failed">RESTRICTED</span>
+      </div>
+
+      <div class="status-line">
+        <span>Data integrity</span>
+        <span>BEING CHECKED</span>
       </div>
     </section>
-    <section id="appPanel" class="hidden">
-      <section class="channel-banner">
-        <img id="profileAvatar" class="channel-avatar" alt="Channel profile picture">
-        <div class="channel-info"><p class="eyebrow">YOUR CHANNEL</p><h1 id="profileNameDisplay">Your channel</h1><p id="profileEmail"></p></div>
-        <button id="editProfileButton" class="secondary">Edit channel</button><button id="showUploadButton" class="primary">＋ Upload video</button>
-      </section>
-      <section id="profilePanel" class="panel hidden">
-        <div class="section-heading"><div><p class="eyebrow">CHANNEL SETTINGS</p><h2>Edit your channel</h2></div><button id="closeProfileButton" class="icon-button" type="button">×</button></div>
-        <form id="profileForm" class="upload-form">
-          <label>Channel name<input id="channelNameInput" maxlength="40" required></label>
-          <label>Profile picture (PNG, JPG, WebP; max 5 MB)<input id="avatarFileInput" type="file" accept="image/png,image/jpeg,image/webp"></label>
-          <button class="primary" type="submit" id="profileSaveButton">Save channel</button><p id="profileMessage" class="message" role="status"></p>
-        </form>
-      </section>
-      <section id="uploadPanel" class="panel hidden">
-        <div class="section-heading"><div><p class="eyebrow">CREATOR STUDIO</p><h2>Upload a video</h2></div><button id="closeUploadButton" class="icon-button" type="button">×</button></div>
-        <form id="uploadForm" class="upload-form">
-          <label>Video title<input id="titleInput" maxlength="100" required placeholder="Give your video a title"></label>
-          <label>Description<textarea id="descriptionInput" maxlength="2000" rows="3" placeholder="What's this video about?"></textarea></label>
-          <label>Video file<input id="videoFileInput" type="file" accept="video/mp4,video/webm,video/quicktime" required></label>
-          <label>Custom thumbnail (PNG, JPG, WebP; max 1 PORNABYTE MB)<input id="thumbnailFileInput" type="file" accept="image/png,image/jpeg,image/webp"></label>
-          <p class="muted tiny">Video uploads are limited to 200 MB. Use videos and images you have permission to share.</p>
-          <div class="upload-actions"><button class="primary" type="submit" id="uploadSubmit">Upload video</button><span id="uploadMessage" class="message" role="status"></span></div><div class="progress-track"><div id="progressBar"></div></div>
-        </form>
-      </section>
-      <section class="videos-section" id="uploads"><div class="section-heading"><div><p class="eyebrow">THE VIDEO SHELF</p><h2>Latest videos</h2></div><span class="friends-pill">● Friends only</span></div><div id="videoGrid" class="video-grid"><div class="empty-state">Loading videos…</div></div></section>
+
+    <section class="panel">
+      <h2>/// MAINTENANCE INFORMATION</h2>
+
+      <p>
+        We are rebuilding parts of the platform's infrastructure,
+        addressing existing problems, and preparing for future
+        updates.
+        <br><br>
+        Estimated downtime: <span class="red">2–3 DAYS</span>.
+        <br>
+        This estimate may change.
+      </p>
+
+      <div class="progress">
+        <div></div>
+      </div>
     </section>
-    <footer>Local02-TV <span>·</span> If your looking at this, your gay.</footer>
+
+    <section class="panel">
+      <h2>/// NOTICE</h2>
+      <p>
+        This is an official maintenance screen.
+        The platform has been intentionally disabled
+        while maintenance is underway.
+      </p>
+    </section>
+
+    <div class="footer">
+      LOCAL02-TV INFRASTRUCTURE DIVISION<br>
+      PLEASE CHECK BACK LATER<br><br>
+      BACKEND MIGRATION ASSISTANCE: CHATGPT (OPENAI)
+    </div>
+
   </main>
-</div>
-</body></html>
+</body>
+</html>
